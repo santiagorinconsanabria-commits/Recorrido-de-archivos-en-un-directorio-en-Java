@@ -1,0 +1,39 @@
+import java.io.File; // Importa la clase File para manejar archivos y directorios
+
+public class RecorrerDirectorio {
+
+    public static void main(String[] args) {
+
+        // Se crea un objeto File que representa la carpeta que se desea recorrer
+        // La ruta puede ser absoluta o relativa (por ejemplo, dentro del proyecto)
+        File carpeta = new File("data");
+
+        // El método listFiles() devuelve un arreglo con todos los archivos y carpetas dentro de la ruta
+        File[] listaArchivos = carpeta.listFiles();
+
+        // Se verifica que la carpeta exista y que no esté vacía
+        // Si no existe o hay un error, listFiles() puede devolver null
+        if (listaArchivos != null) {
+
+            // Se recorre el arreglo de archivos usando un ciclo for-each
+            for (File archivo : listaArchivos) {
+
+                // Se verifica si el elemento es un archivo (y no una carpeta)
+                if (archivo.isFile()) {
+
+                    // Se imprime el nombre del archivo encontrado
+                    System.out.println("Archivo encontrado: " + archivo.getName());
+
+                } else if (archivo.isDirectory()) {
+
+                    // Si es una carpeta, también se puede identificar
+                    System.out.println("Directorio encontrado: " + archivo.getName());
+                }
+            }
+
+        } else {
+            // Mensaje en caso de que la ruta no exista o no sea accesible
+            System.out.println("La carpeta no existe o está vacía.");
+        }
+    }
+}
